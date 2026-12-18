@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAT VR Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a12;--panel:#0b1324;--line:#2b3a78;--line2:#1e2b57;--ink:#e9eef9;--mute:#8d99b3;--lab:#a3b2ff;
+--green:#5de3ae;--indigo:#5a4de6;--cyan:#1aa3f2;--warn:#f0b429;--bad:#ff6b6b;--track:#15203f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:28px 16px;
+background:radial-gradient(620px 420px at 88% 6%,rgba(40,200,150,.11),transparent 70%),radial-gradient(720px 520px at 8% 92%,rgba(90,77,230,.16),transparent 70%),var(--bg)}
+.shell{max-width:1040px;margin:0 auto;border:1px solid var(--line);border-radius:28px;padding:28px;background:linear-gradient(180deg,#0c1528,#09101f);box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.head{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line2);margin-bottom:18px}
+.logo{font-size:1.9rem}
+h1{margin:0;font-size:1.45rem;font-weight:800}
+.subt{color:var(--mute);font-size:.88rem}
+.panel{border:1px solid var(--line2);border-radius:20px;padding:16px;background:rgba(9,15,32,.7);margin-bottom:16px}
+.lab{font-size:.78rem;font-weight:700;color:var(--lab);text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.lab span:last-child{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#0a1226;font-size:.88rem;font-weight:600}
+.chip b{font-weight:800;margin-left:4px}
+.c-use b{color:#9b8cff}.c-free b{color:var(--green)}.c-off b{color:var(--mute)}.c-low b{color:var(--warn)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:240px;font:inherit;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:#050911;color:var(--ink)}
+input::placeholder{color:#59647d}
+.btn{font:inherit;font-weight:700;color:#fff;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:linear-gradient(90deg,var(--cyan),#6b5cf0)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.st{border:1px solid var(--line2);border-radius:18px;padding:16px;background:#0a1226;display:grid;gap:14px}
+.st.use{border-color:#6c5ce7;box-shadow:0 0 24px rgba(108,92,231,.18)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:700;font-size:1.05rem}
+.hint{color:var(--mute);font-size:.82rem}
+.pill{border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;white-space:nowrap;border:1px solid}
+.p-free{color:var(--green);border-color:#1f6b55;background:rgba(93,227,174,.09)}
+.p-use{color:#b4a9ff;border-color:#5646c9;background:rgba(108,92,231,.16)}
+.p-off{color:var(--mute);border-color:var(--line2);background:#0c1430}
+.tm{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.sen{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.88rem}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:8px;border-radius:6px;background:var(--track);overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.meta{grid-column:1/-1;color:var(--mute);font-size:.78rem;display:flex;gap:10px;align-items:center}
+.arrow{display:inline-block;color:var(--cyan)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:.82rem;padding-top:12px;border-top:1px solid var(--line2)}
+dt{color:var(--mute)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.rm{background:none;border:0;color:var(--mute);font:inherit;font-size:.78rem;cursor:pointer;text-align:left;padding:0}
+.rm:hover{color:var(--bad)}
+.empty{border:1px dashed var(--line2);border-radius:16px;padding:28px;color:var(--mute);text-align:center;grid-column:1/-1}
+.empty b{color:var(--green)}
+.log{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.86rem}
+.log li{display:flex;gap:10px}.log time{color:var(--mute);font-variant-numeric:tabular-nums}
+.gtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.gtools input[type=search]{min-width:200px}
+.btn.sm{padding:9px 14px;font-size:.85rem;border-radius:12px}
+.btn.ghost{background:#0a1226;border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.chk{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.85rem;cursor:pointer}
+.chk input{flex:none;min-width:0;width:auto}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.g{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#0a1226;display:flex;flex-direction:column}
+.g.vr{border-color:#3a4aa8}
+.gi{position:relative;aspect-ratio:460/215;background:linear-gradient(135deg,#15203f,#0c1430);display:grid;place-items:center;font-size:2rem}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.src{position:absolute;top:8px;left:8px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(6,10,18,.85);border:1px solid var(--line);z-index:1}
+.gb{padding:12px;display:grid;gap:10px;flex:1;align-content:space-between}
+.gn{font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.ga{display:grid;gap:6px}
+.ga .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(560px,92vw);padding:12px 18px;border-radius:14px;background:#101a33;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.6);font-size:.9rem;z-index:10}
+.toast.bad{border-color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <div class="logo">🕹️</div>
+    <div><h1>KAT VR Hub</h1><div class="subt">Stato, batteria e sensori dei KAT Walk C2 Core della sede</div></div>
+  </div>
+
+  <section class="panel" id="gpanel">
+    <div class="lab"><span>🎮 Giochi VR su questo PC</span><span id="gcount"></span></div>
+    <div class="chips" id="gstat"></div>
+    <div class="gtools">
+      <input id="gq" type="search" placeholder="Cerca un gioco…">
+      <label class="chk"><input type="checkbox" id="gall"> Mostra anche i non VR</label>
+      <button class="btn sm ghost" id="grescan">🔄 Aggiorna</button>
+      <button class="btn sm ghost" id="gadd">➕ Aggiungi .exe</button>
+      <button class="btn sm ghost" id="glink">🥽 Apri Meta Quest Link</button>
+      <button class="btn sm ghost" id="gsvr">▶ Avvia SteamVR</button>
+    </div>
+    <div class="games" id="glist"><div class="empty">Scansione in corso…</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="lab"><span>📊 Riepilogo sede</span></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="panel">
+    <div class="lab"><span>➕ Aggiungi postazione (indirizzo IP del PC)</span></div>
+    <form id="f"><input id="u" placeholder="Es. 192.168.0.205 oppure 192.168.0.205:7070" required><button class="btn">Aggiungi postazione</button></form>
+  </section>
+
+  <section class="panel">
+    <div class="lab"><span>🌐 Le tue postazioni</span><span id="count"></span></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="panel">
+    <div class="lab"><span>🕘 Cronologia eventi</span></div>
+    <ul class="log" id="log"></ul>
+  </section>
+</div>
+
+<script>
+const LOW = 20, KEY = 'kat-stations';
+let urls = [];
+try { urls = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+const data = {}, conns = {}, prev = {}, lowSeen = {}, events = [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(urls)); } catch {} };
+const norm = s => { s = s.trim().replace(/\/$/, ''); s = /^https?:\/\//.test(s) ? s : 'http://' + s; return /:\d+$/.test(s) ? s : s + ':7070'; };
+const SENS = [['leftFoot', 'Piede sinistro'], ['rightFoot', 'Piede destro'], ['body', 'Sensore busto']];
+const esc = v => String(v ?? '—').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const hm = s => s >= 3600 ? Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min' : Math.floor(s / 60) + ' min';
+const batColor = p => p < 15 ? 'var(--bad)' : p < LOW + 20 ? 'var(--warn)' : 'var(--green)';
+const nameOf = u => data[u]?.station || u.replace(/^https?:\/\//, '');
+
+function connect(url) {
+  const es = new EventSource(url + '/events');
+  es.onmessage = e => { data[url] = { ...JSON.parse(e.data), seen: Date.now() }; render(); };
+  es.onerror = () => { data[url] = { ...(data[url] || {}), seen: 0 }; render(); };
+  conns[url] = es;
+}
+function remove(url) { conns[url]?.close(); [data, conns, prev].forEach(o => delete o[url]); urls = urls.filter(x => x !== url); save(); render(); }
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  const url = norm(document.getElementById('u').value);
+  if (!urls.includes(url)) { urls.push(url); save(); connect(url); }
+  e.target.reset(); render();
+};
+
+function status(d) {
+  if (!d.seen || Date.now() - d.seen > 8000) return ['off', 'Non raggiungibile', 'Il bridge non risponde: controlla che il PC sia acceso e il bridge avviato.'];
+  if (!d.connected) return ['off', 'KAT non collegato', 'KAT Gateway non vede la piattaforma.'];
+  const s = Object.values(d.sensors || {});
+  if (s.length && !s.some(x => x.connected)) return ['off', 'Sensori spenti', 'Muovi i sensori per svegliarli.'];
+  return d.inUse ? ['use', 'In uso'] : ['free', 'Libera'];
+}
+
+function say(text) { events.unshift({ t: Date.now(), text }); events.length = Math.min(events.length, 12); }
+function watch(u) {
+  const d = data[u] || {}, [, label] = status(d), n = nameOf(u), p = prev[u];
+  if (p && p !== label) say(`${n}: ${label === 'In uso' ? 'sessione iniziata' : p === 'In uso' && label === 'Libera' ? 'sessione terminata' : label.toLowerCase()}`);
+  prev[u] = label;
+  SENS.forEach(([k, name]) => {
+    const s = (d.sensors || {})[k], low = !!(s && s.connected && s.battery < LOW && !s.charging), key = u + k;
+    if (low && !lowSeen[key]) say(`${n}: ${name.toLowerCase()} sotto il ${LOW}%`);
+    lowSeen[key] = low;
+  });
+}
+
+function sensorRow([k, name], d, live) {
+  const s = (d.sensors || {})[k];
+  if (!live || !s) return `<div class="row"><span>${name}</span><span class="v">—</span><div class="track"></div></div>`;
+  if (!s.connected) return `<div class="row"><span>${name}</span><span class="v">Non rilevato</span><div class="track"></div></div>`;
+  const dir = s.direction == null ? '' : `<span class="arrow" style="transform:rotate(${s.direction}deg)">↑</span> ${Math.round(s.direction)}°`;
+  return `<div class="row"><span>${name}</span><span class="v">${s.battery}%${s.charging ? ' ⚡ in carica' : ''}</span>
+    <div class="track"><div class="fill" style="width:${s.battery}%;background:${batColor(s.battery)};box-shadow:0 0 10px ${batColor(s.battery)}"></div></div>
+    <div class="meta"><span>Collegato</span><span>${dir}</span></div></div>`;
+}
+
+function card(u) {
+  const d = data[u] || {}, [cls, label, hint] = status(d), live = cls === 'use' || cls === 'free';
+  const info = [['Modello', d.model || d.deviceName], ['Seriale', d.serial], ['Firmware', d.firmware], ['Versione Gateway', d.gatewayVersion],
+    ['Direzione busto', d.bodyDirection == null ? null : Math.round(d.bodyDirection) + '°'], ['Velocità', d.speed == null ? null : d.speed.toFixed(1)],
+    ['Pulsante', d.button == null ? null : d.button ? 'Premuto' : 'Rilasciato'],
+    ['Sessioni oggi', d.sessionsToday], ['Tempo d\u2019uso oggi', d.usageTodaySec == null ? null : hm(d.usageTodaySec)],
+    ['Ultimo aggiornamento', d.seen ? new Date(d.seen).toLocaleTimeString('it-IT') : null]];
+  return `<article class="st ${cls}">
+    <div class="top"><div><div class="nm">${esc(nameOf(u))}</div><div class="hint">${esc(hint || u.replace(/^https?:\/\//, ''))}</div></div>
+      <div style="text-align:right"><span class="pill p-${cls}">${label}</span>${cls === 'use' ? `<div class="tm">${mmss(d.sessionSec || 0)}</div>` : ''}</div></div>
+    <div class="sen">${SENS.map(x => sensorRow(x, d, live)).join('')}</div>
+    <dl>${info.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <button class="rm" data-u="${esc(u)}">Rimuovi postazione</button></article>`;
+}
+
+function render() {
+  urls.forEach(watch);
+  const c = { use: 0, free: 0, off: 0, low: 0 };
+  urls.forEach(u => {
+    const d = data[u] || {}, k = status(d)[0]; c[k]++;
+    if (Object.values(d.sensors || {}).some(s => s.connected && s.battery < LOW && !s.charging)) c.low++;
+  });
+  document.getElementById('chips').innerHTML = `<span class="chip c-use">In uso<b>${c.use}</b></span><span class="chip c-free">Libere<b>${c.free}</b></span><span class="chip c-off">Da controllare<b>${c.off}</b></span><span class="chip c-low">Batteria bassa<b>${c.low}</b></span>`;
+  document.getElementById('count').textContent = urls.length + (urls.length === 1 ? ' postazione' : ' postazioni');
+  const list = document.getElementById('list');
+  list.innerHTML = urls.length ? urls.map(card).join('') : '<div class="empty">Nessuna postazione aggiunta ancora. Avvia il bridge sul PC di un <b>KAT</b> e inserisci qui il suo indirizzo IP.</div>';
+  list.querySelectorAll('.rm').forEach(b => b.onclick = () => remove(b.dataset.u));
+  document.getElementById('log').innerHTML = events.length ? events.map(e => `<li><time>${new Date(e.t).toLocaleTimeString('it-IT')}</time><span>${esc(e.text)}</span></li>`).join('') : '<li class="hint">Nessun evento per ora.</li>';
+}
+
+urls.forEach(connect);
+render();
+setInterval(render, 1000);
+
+// ---------- Giochi VR di questo PC (funziona solo nell'app desktop) ----------
+const K = window.kat;
+let G = [], toastT;
+const $ = id => document.getElementById(id);
+function toast(msg, bad) {
+  document.querySelector('.toast')?.remove(); clearTimeout(toastT);
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  document.body.appendChild(t); toastT = setTimeout(() => t.remove(), 7000);
+}
+const chip = (label, st, txt) => `<span class="chip ${st === 'ok' ? 'c-free' : st === 'warn' ? 'c-low' : 'c-off'}">${label}<b>${esc(txt)}</b></span>`;
+const SRC = { steam: 'Steam', oculus: 'Meta', manual: 'Manuale' };
+
+async function refreshStatus() {
+  if (!K) return;
+  let s; try { s = await K.status(); } catch { return; }
+  let kat = ['off', 'bridge non attivo'];
+  if (s.bridge.on) {
+    try {
+      const c = new AbortController(); setTimeout(() => c.abort(), 1500);
+      const d = await (await fetch(`http://127.0.0.1:${s.bridge.port}/status`, { signal: c.signal })).json();
+      kat = d.connected ? ['ok', d.inUse ? 'in uso' : 'collegato'] : ['warn', 'non collegato'];
+    } catch { kat = ['warn', 'bridge non risponde']; }
+  }
+  const link = s.linkActive ? ['ok', 'Link attivo'] : s.virtualDesktop ? ['ok', 'Virtual Desktop attivo'] : s.oculusInstalled ? ['warn', 'non attivo'] : ['off', 'app Meta non trovata'];
+  $('gstat').innerHTML = chip('KAT', ...kat) + chip('Quest 3', ...link)
+    + chip('SteamVR', s.steamvrRunning ? 'ok' : 'off', s.steamvrRunning ? 'acceso' : 'spento')
+    + chip('Steam', s.steam ? 'ok' : 'off', s.steam ? (s.steamRunning ? 'aperto' : 'trovato') : 'non trovato');
+}
+
+function renderGames() {
+  const q = $('gq').value.trim().toLowerCase(), all = $('gall').checked;
+  const vrN = G.filter(g => g.vr).length;
+  $('gcount').textContent = vrN + (vrN === 1 ? ' gioco VR' : ' giochi VR') + (G.length > vrN ? ` · ${G.length - vrN} non VR nascosti` : '');
+  const list = G.filter(g => (all || g.vr) && g.name.toLowerCase().includes(q));
+  $('glist').innerHTML = list.length ? list.map(g => {
+    const note = g.override === true ? 'Segnato VR da te' : g.override === false ? 'Segnato non VR da te' : g.vr ? 'VR rilevato' : 'Non sembra un gioco VR';
+    const img = g.appid ? `<img loading="lazy" alt="" src="https://cdn.akamai.steamstatic.com/steam/apps/${esc(g.appid)}/header.jpg" onerror="this.remove()">` : '';
+    const sec = g.source === 'manual' ? ['remove', 'Rimuovi dall\u2019elenco'] : [g.vr ? 'novr' : 'isvr', g.vr ? 'Non è un gioco VR' : 'È un gioco VR'];
+    return `<article class="g ${g.vr ? 'vr' : ''}"><div class="gi">🎮${img}<span class="src">${SRC[g.source]}</span></div>
+      <div class="gb"><div><div class="gn">${esc(g.name)}</div><div class="hint">${note}</div></div>
+      <div class="ga"><button class="btn sm" data-act="go" data-id="${esc(g.id)}">▶ Avvia su Quest 3</button>
+      <button class="rm" data-act="${sec[0]}" data-id="${esc(g.id)}">${sec[1]}</button></div></div></article>`;
+  }).join('') : `<div class="empty">${G.length ? 'Nessun gioco corrisponde.' : 'Nessun gioco trovato. Controlla che Steam o l\u2019app Meta siano installati, oppure usa <b>Aggiungi .exe</b>.'}</div>`;
+}
+
+async function scan() {
+  $('glist').innerHTML = '<div class="empty">Scansione in corso… la prima volta può richiedere qualche secondo.</div>';
+  try { G = (await K.scan()).games; } catch (e) { G = []; toast('Scansione non riuscita: ' + e.message, true); }
+  renderGames(); refreshStatus();
+}
+
+if (!K) {
+  $('glist').innerHTML = '<div class="empty">Questa sezione funziona solo nell\u2019app desktop <b>KAT VR Hub</b>, non nel browser.</div>';
+  ['gq', 'gall', 'grescan', 'gadd', 'glink', 'gsvr'].forEach(i => $(i).disabled = true);
+} else {
+  $('gq').oninput = $('gall').onchange = renderGames;
+  $('grescan').onclick = scan;
+  $('gadd').onclick = async () => { if (await K.addManual()) scan(); };
+  $('glink').onclick = async () => { if (!(await K.openLink())) toast('Non trovo l\u2019app Meta Quest Link su questo PC.', true); };
+  $('gsvr').onclick = () => K.openSteamVR();
+  $('glist').onclick = async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const { act, id } = b.dataset;
+    if (act === 'go') {
+      b.disabled = true; b.textContent = 'Avvio…';
+      const r = await K.launch(id);
+      b.disabled = false; b.textContent = '▶ Avvia su Quest 3';
+      toast(r.ok ? (r.notes.join(' ') || 'Gioco avviato: mettiti il visore.') : r.error, !r.ok);
+      setTimeout(refreshStatus, 4000);
+    } else if (act === 'remove') { await K.removeManual(id); scan(); }
+    else { await K.setVr(id, act === 'isvr'); const g = G.find(x => x.id === id); if (g) { g.override = act === 'isvr'; g.vr = g.override; } renderGames(); }
+  };
+  scan(); setInterval(refreshStatus, 5000);
+}
+</script>
+</body>
+</html>
